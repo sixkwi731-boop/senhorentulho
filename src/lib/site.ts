@@ -5,7 +5,12 @@
 export const SITE = {
   name: "Senhor Entulho",
   tagline: "Locação de caçambas",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://entulhosemobra.com",
+  // Prioridade: NEXT_PUBLIC_SITE_URL > domínio de produção da Vercel (automático) > domínio final
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://entulhosemobra.com"),
   region: "todo o Brasil",
   // TODO: números reais, somente dígitos com DDI+DDD (ex.: 5511999998888)
   whatsapp: "5571996422695",

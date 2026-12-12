@@ -11,7 +11,8 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], 
 const stencil = Big_Shoulders_Stencil({ subsets: ["latin"], weight: ["800"], variable: "--f-stencil", display: "swap" });
 
 const title = `${SITE.name} | Locação de caçambas para obras e reformas`;
-const description = "Locação de caçambas de 3 a 10 m³ com entrega e retirada inclusas, descarte legal com CTR e nota fiscal. Peça seu orçamento rápido pelo WhatsApp.";
+const description = "Caçambas de 3 a 10 m³ a partir de R$ 167,91. Entrega e retirada inclusas, descarte legal com CTR e nota fiscal. Peça pelo WhatsApp!";
+const shareTitle = `${SITE.name} — caçambas a partir de R$ 167,91`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -20,9 +21,12 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   keywords: ["locação de caçambas", "caçamba de entulho", "aluguel de caçamba", "retirada de entulho", "caçamba para obra", "caçamba para reforma"],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "pt_BR", siteName: SITE.name, url: "/", title, description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${SITE.name} — locação de caçambas` }] },
-  twitter: { card: "summary_large_image", title, description, images: ["/og.jpg"] },
-  icons: { icon: "/favicon.svg" },
+  openGraph: { type: "website", locale: "pt_BR", siteName: SITE.name, url: "/", title: shareTitle, description, images: [{ url: "/og.jpg", width: 1200, height: 630, type: "image/jpeg", alt: `${SITE.name} — locação de caçambas. Caçamba na porta, obra sem parar.` }] },
+  twitter: { card: "summary_large_image", title: shareTitle, description, images: ["/og.jpg"] },
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/icon-512.png", sizes: "512x512", type: "image/png" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   robots: { index: true, follow: true },
 };
 
